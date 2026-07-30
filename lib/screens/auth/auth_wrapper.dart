@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/auth_provider.dart';
 import 'login_screen.dart';
-import '../home/home_screen.dart'; // la crearemos en la Fase 3
+import '../main_screen.dart'; // ← cambiado
 
 class AuthWrapper extends ConsumerWidget {
   const AuthWrapper({super.key});
@@ -12,7 +12,7 @@ class AuthWrapper extends ConsumerWidget {
     final authState = ref.watch(authStateProvider);
 
     return authState.when(
-      data: (user) => user == null ? const LoginScreen() : const HomeScreen(),
+      data: (user) => user == null ? const LoginScreen() : const MainScreen(), // ← cambiado
       loading: () => const Scaffold(
         body: Center(child: CircularProgressIndicator()),
       ),
